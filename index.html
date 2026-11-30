@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Сделай всё заебись одним кликом">
+  <title>Сделать всё заебись!</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101114;--lime:#d8ff68;--ink:#f7f6f2;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(100px);opacity:.18}.body:before,body:before{width:360px;height:360px;background:#d8ff68;top:-190px;left:-140px}body:after{width:400px;height:400px;background:#a45cff;right:-240px;bottom:-240px}
+    .shell{width:min(1120px,calc(100% - 48px));margin:auto;min-height:100vh;display:flex;flex-direction:column}header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:#171812;font-size:19px;transform:rotate(-8deg)}
+    .status{font-size:12px;color:#b9bac2}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #d8ff68;margin-right:9px}
+    main{flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:7%;padding:64px 0 75px}.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.14em;margin-bottom:24px}
+    h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.075em;margin:0}h1 span{color:var(--lime);white-space:nowrap}.intro{color:#b4b5bd;font-size:17px;line-height:1.65;max-width:470px;margin:25px 0 34px}
+    .go{border:0;border-radius:17px;padding:20px 27px;background:var(--lime);color:#171812;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 0 #9cbd42,0 16px 38px rgba(216,255,104,.14);transition:.18s}.go:hover{transform:translateY(-3px);box-shadow:0 11px 0 #9cbd42,0 22px 48px rgba(216,255,104,.2)}.go:active{transform:translateY(4px);box-shadow:0 3px 0 #9cbd42}.go:focus-visible{outline:3px solid white;outline-offset:5px}
+    .hint{font-size:12px;color:#777982;margin:18px 0 0 3px}.card{position:relative;padding:30px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));min-height:364px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+    .card-top{display:flex;justify-content:space-between;color:#8d8e97;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.spark{color:var(--lime);font-size:18px}.message{font-size:34px;line-height:1.25;font-weight:bold;letter-spacing:-.05em;max-width:390px}.message em{font-style:normal;color:var(--lime)}
+    .card-bottom{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:19px;color:#a6a7af;font-size:13px}.check{flex:none;width:30px;height:30px;border-radius:10px;background:rgba(216,255,104,.12);display:grid;place-items:center;color:var(--lime)}
+    footer{padding:21px 0 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#747680;font-size:12px}.confetti{position:fixed;top:-16px;width:9px;height:12px;z-index:5;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.2}}.pop{animation:pop .38s ease}@keyframes pop{50%{transform:scale(1.025);color:var(--lime)}}
+    @media(max-width:760px){.shell{width:min(100% - 36px,540px)}header{height:72px}main{grid-template-columns:1fr;gap:44px;padding:55px 0 54px}.card{min-height:300px}.message{font-size:27px}footer{gap:15px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><div class="brand"><span class="brand-mark">✳</span><span>заебись.today</span></div><div class="status"><span class="dot"></span>Сервис маленьких улучшений</div></header>
+    <main>
+      <section><div class="eyebrow">Твоя кнопка хорошего дня</div><h1>Пора сделать<br>всё <span>заебись.</span></h1><p class="intro">Не обещаем починить всю жизнь одним кликом. Но можем добавить немного радости, ясности и повода выдохнуть.</p><button class="go" id="go" type="button">Сделать всё заебись! &nbsp;↗</button><p class="hint">Нажимать можно сколько угодно. Побочных эффектов не обнаружено.</p></section>
+      <aside class="card" aria-live="polite"><div class="card-top"><span id="label">Напоминание дня</span><span class="spark">✳</span></div><p class="message" id="message">Большие перемены начинаются с <em>маленького шага.</em></p><div class="card-bottom"><span class="check">✓</span><span id="note">Сделай один глоток воды. Вот, уже стало чуточку лучше.</span></div></aside>
+    </main>
+    <footer><span>Сделано с любовью и без лишних обещаний.</span><span>Один клик — и уже неплохо.</span></footer>
+  </div>
+  <script>
+    const moments=[
+      {label:'Напоминание дня',message:'Большие перемены начинаются с <em>маленького шага.</em>',note:'Сделай один глоток воды. Вот, уже стало чуточку лучше.'},
+      {label:'План на сейчас',message:'Выбери одно дело. Остальное <em>подождёт.</em>',note:'Запиши самый маленький следующий шаг — и считай, что начал.'},
+      {label:'Важный факт',message:'Ты уже справился с <em>множеством дней.</em>',note:'Этот тоже по плечу. Не обязательно идеально — достаточно по-своему.'},
+      {label:'Режим заботы',message:'Пятиминутный перерыв — это тоже <em>продуктивность.</em>',note:'Расслабь плечи. Медленно вдохни. Ты не обязан быть машиной.'}
+    ];
+    const button=document.querySelector('#go'),message=document.querySelector('#message');let last=-1;
+    button.addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*moments.length)}while(i===last);last=i;const m=moments[i];document.querySelector('#label').textContent=m.label;message.innerHTML=m.message;document.querySelector('#note').textContent=m.note;message.classList.remove('pop');void message.offsetWidth;message.classList.add('pop');const colors=['#d8ff68','#ff8ac7','#8dcfff','#ffffff','#c7a6ff'];for(let n=0;n<34;n++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDelay=Math.random()*.35+'s';document.body.appendChild(p);p.addEventListener('animationend',()=>p.remove(),{once:true})}});
+  </script>
+</body>
+</html>
